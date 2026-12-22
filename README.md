@@ -28,12 +28,10 @@ python3 seedance-budget/scripts/seedance.py plan --shots 4 --takes 5 --seconds 5
 ## Install
 
 ```bash
-git clone https://github.com/Aboo815/seedance-budget-skill
-mkdir -p ~/.claude/skills
-cp -r seedance-budget-skill/seedance-budget ~/.claude/skills/
+npx skills add Aboo815/seedance-budget-skill
 ```
 
-For Codex, copy the same folder to `~/.codex/skills/`.
+The installer asks which coding agent to use. To install by hand, copy the `seedance-budget` folder into your agent's skills folder, such as `~/.claude/skills/` or `~/.codex/skills/`.
 
 Then [create a key](https://cn.pxrouter.com/register?utm_source=github&utm_medium=readme&utm_campaign=budget_skill) in the **Value line** group and set it in your shell:
 

@@ -28,12 +28,10 @@ python3 seedance-budget/scripts/seedance.py plan --shots 4 --takes 5 --seconds 5
 ## 安装
 
 ```bash
-git clone https://github.com/Aboo815/seedance-budget-skill
-mkdir -p ~/.claude/skills
-cp -r seedance-budget-skill/seedance-budget ~/.claude/skills/
+npx skills add Aboo815/seedance-budget-skill
 ```
 
-Codex 用户把同一个文件夹复制到 `~/.codex/skills/`。
+安装时会问你用哪个 AI 助手。想手动安装，就把 `seedance-budget` 文件夹复制到助手的 skills 目录，比如 `~/.claude/skills/` 或 `~/.codex/skills/`。
 
 然后[注册并创建 key](https://cn.pxrouter.com/register?utm_source=github&utm_medium=readme_zh&utm_campaign=budget_skill)，分组选 **Value line**，再在终端里设置：
 
