@@ -1,11 +1,36 @@
 ---
 name: seedance-budget
 description: Generate Seedance videos from Claude Code, Codex or another coding agent with a spending limit. Use when the user wants to make, draft, price or budget AI video clips with Seedance, compare 480p drafts with 720p finals, or see the cost per usable clip.
+metadata:
+  openclaw:
+    requires:
+      env: ["PXROUTER_API_KEY"]
+      bins: ["python3"]
+    primaryEnv: PXROUTER_API_KEY
+    envVars:
+      - name: PXROUTER_API_KEY
+        required: true
+        description: PxRouter API key from the Value line group. Generation is paid.
+      - name: SEEDANCE_BUDGET_USD
+        required: false
+        description: Total spending limit in USD. Defaults to 3.
+      - name: SEEDANCE_LEDGER
+        required: false
+        description: Path of the local spending record. Defaults to seedance-ledger.json.
+      - name: PXROUTER_BASE_URL
+        required: false
+        description: API address. Defaults to https://pxrouter.com.
+      - name: SEEDANCE_POLL
+        required: false
+        description: Seconds between status checks. Defaults to 10.
+      - name: SEEDANCE_BACKOFF
+        required: false
+        description: Base wait in seconds before retrying a status check. Defaults to 2.
 ---
 
 # Seedance with a budget
 
-Makes videos through the PxRouter API and stops before a take goes over budget. The script is `scripts/seedance.py` in this skill's folder. It needs Python 3.9+ and nothing else.
+Makes videos through the PxRouter API and stops before a take goes over budget. The script is `scripts/seedance.py` in this skill's folder. It needs Python 3.9+ and a funded PxRouter account (minimum top-up $3). `estimate`, `plan` and `--dry-run` are free and need no key.
 
 ## Before the first paid take
 
